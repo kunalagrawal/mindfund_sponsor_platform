@@ -13,14 +13,14 @@ import {
   X,
   History
 } from 'lucide-react';
-import { Sponsor, SponsorStatus } from './types';
-import LandingPage from './pages/LandingPage';
-import Dashboard from './pages/Dashboard';
-import Onboarding from './pages/Onboarding';
-import AuthorityMatrix from './pages/AuthorityMatrix';
-import ContentSandbox from './pages/ContentSandbox';
-import PrivacyVault from './pages/PrivacyVault';
-import AuditLogs from './pages/AuditLogs';
+import { Sponsor, SponsorStatus } from './types.ts';
+import LandingPage from './pages/LandingPage.tsx';
+import Dashboard from './pages/Dashboard.tsx';
+import Onboarding from './pages/Onboarding.tsx';
+import AuthorityMatrix from './pages/AuthorityMatrix.tsx';
+import ContentSandbox from './pages/ContentSandbox.tsx';
+import PrivacyVault from './pages/PrivacyVault.tsx';
+import AuditLogs from './pages/AuditLogs.tsx';
 
 const PortalLayout: React.FC<{ sponsor: Sponsor | null, setSponsor: any }> = ({ sponsor, setSponsor }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -121,12 +121,12 @@ const PortalLayout: React.FC<{ sponsor: Sponsor | null, setSponsor: any }> = ({ 
       <main className="flex-1 lg:p-8 pt-20 p-4">
         <div className="max-w-6xl mx-auto">
           <Routes>
-            <Route path="/" element={<Dashboard sponsor={sponsor} />} />
-            <Route path="/onboarding" element={<Onboarding sponsor={sponsor} setSponsor={setSponsor} />} />
-            <Route path="/authority" element={isPortalActive ? <AuthorityMatrix /> : <Navigate to="/portal/onboarding" />} />
-            <Route path="/content" element={isPortalActive ? <ContentSandbox /> : <Navigate to="/portal/onboarding" />} />
-            <Route path="/privacy" element={isPortalActive ? <PrivacyVault /> : <Navigate to="/portal/onboarding" />} />
-            <Route path="/audit" element={isPortalActive ? <AuditLogs /> : <Navigate to="/portal/onboarding" />} />
+            <Route index element={<Dashboard sponsor={sponsor} />} />
+            <Route path="onboarding" element={<Onboarding sponsor={sponsor} setSponsor={setSponsor} />} />
+            <Route path="authority" element={isPortalActive ? <AuthorityMatrix /> : <Navigate to="/portal/onboarding" />} />
+            <Route path="content" element={isPortalActive ? <ContentSandbox /> : <Navigate to="/portal/onboarding" />} />
+            <Route path="privacy" element={isPortalActive ? <PrivacyVault /> : <Navigate to="/portal/onboarding" />} />
+            <Route path="audit" element={isPortalActive ? <AuditLogs /> : <Navigate to="/portal/onboarding" />} />
           </Routes>
         </div>
       </main>

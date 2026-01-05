@@ -1,10 +1,15 @@
 
 import { GoogleGenAI, Type } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// Defensive initialization to handle environments where process.env might not be fully populated immediately
+const getAIClient = () => {
+  const apiKey = (typeof process !== 'undefined' && process.env?.API_KEY) || '';
+  return new GoogleGenAI({ apiKey });
+};
 
 export async function scanContentForViolations(text: string) {
   try {
+    const ai = getAIClient();
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: `Analyze the following advertising copy for a school scholarship sponsor. 
@@ -37,6 +42,7 @@ export async function scanContentForViolations(text: string) {
 
 export async function verifySponsorIndustry(industry: string) {
   try {
+    const ai = getAIClient();
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: `Is the industry category "${industry}" generally allowed for educational sponsorship? 
