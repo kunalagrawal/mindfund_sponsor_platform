@@ -1,0 +1,7 @@
+{
+  "name": "MindFund Sponsor Governance Portal",
+  "description": "A high-security, commercial gateway for the MindFund platform. It manages sponsor onboarding, authority matrix enforcement, content governance, and privacy-first data leasing with strict institutional primacy.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
